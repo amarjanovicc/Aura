@@ -1,0 +1,112 @@
+<div class="workout-tracker">
+  <h2 class="section-title">Workout Tracker</h2>
+
+  <!-- Start Workout Form -->
+  <div class="start-workout" *ngIf="!currentWorkout()">
+    <input 
+      type="text" 
+      [(ngModel)]="workoutName"
+      placeholder="Enter workout name (optional)"
+      class="workout-name-input">
+    <button (click)="startWorkout()" class="btn btn-primary">
+      Start Workout
+    </button>
+  </div>
+
+  <!-- Active Workout -->
+  <div class="active-workout" *ngIf="currentWorkout() as workout">
+    <div class="workout-header">
+      <h3>{{ workout.name }}</h3>
+      <div class="workout-stats">
+        <span class="stat">🏋️ {{ workout.exercises.length }} exercises</span>
+        <span class="stat">⭐ {{ workout.xpGained }} XP</span>
+      </div>
+    </div>
+
+    <!-- Exercise Selector -->
+    <div class="exercise-section">
+      <button 
+        (click)="showExerciseSelector.set(!showExerciseSelector())" 
+        class="btn btn-secondary">
+        {{ selectedExercise() ? 'Change Exercise' : 'Select Exercise' }}
+      </button>
+
+      <div class="exercise-selector" *ngIf="showExerciseSelector()">
+        <div class="exercise-list">
+          <div 
+            *ngFor="let exercise of availableExercises()"
+            (click)="selectExercise(exercise)"
+            class="exercise-item">
+            <div class="exercise-name">{{ exercise.name }}</div>
+            <div class="exercise-type">{{ exercise.type }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Exercise -->
+    <div class="selected-exercise" *ngIf="selectedExercise() as exercise">
+      <h4>{{ exercise.name }}</h4>
+      <div class="exercise-attributes">
+        <span class="attribute primary">Primary: {{ exercise.primaryAttribute }}</span>
+        <span class="attribute secondary" *ngIf="exercise.secondaryAttribute">
+          Secondary: {{ exercise.secondaryAttribute }}
+        </span>
+      </div>
+
+      <!-- Set Input -->
+      <div class="set-input">
+        <div class="input-group">
+          <label>Reps</label>
+          <input 
+            type="number" 
+            [(ngModel)]="currentReps"
+            min="0"
+            class="form-input">
+        </div>
+        <div class="input-group">
+          <label>Weight (kg)</label>
+          <input 
+            type="number" 
+            [(ngModel)]="currentWeight"
+            min="0"
+            step="0.5"
+            class="form-input">
+        </div>
+        <button (click)="addSet()" class="btn btn-success">
+          Add Set
+        </button>
+      </div>
+
+      <!-- Sets History -->
+      <div class="sets-history" *ngIf="workout.exercises.length > 0">
+        <div *ngFor="let we of workout.exercises; let i = index">
+          <div *ngIf="we.exercise.id === exercise.id && we.sets.length > 0">
+            <h5>Sets Completed:</h5>
+            <div class="sets-list">
+              <div *ngFor="let set of we.sets; let j = index" class="set-item">
+                <span class="set-number">Set {{ j + 1 }}</span>
+                <span class="set-details">{{ set.reps }} reps × {{ set.weight }} kg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workout Actions -->
+    <div class="workout-actions">
+      <button (click)="completeWorkout()" class="btn btn-primary btn-large">
+        Complete Workout
+      </button>
+      <button (click)="cancelWorkout()" class="btn btn-danger">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- XP Gained Notification -->
+  <div class="xp-notification" *ngIf="showXpGained()">
+    <span class="xp-text">+XP</span>
+  </div>
+</div>

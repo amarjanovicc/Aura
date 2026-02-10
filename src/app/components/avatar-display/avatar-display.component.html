@@ -1,0 +1,80 @@
+<div class="avatar-container" *ngIf="avatar() as avatarData">
+  <div class="avatar-header">
+    <h2 class="avatar-name">{{ avatarData.name }}</h2>
+    <div class="avatar-level">Level {{ avatarData.level }}</div>
+  </div>
+
+  <div class="avatar-stats">
+    <div class="stat-item strength">
+      <div class="stat-icon">💪</div>
+      <div class="stat-info">
+        <div class="stat-header">
+          <span class="stat-name">Strength</span>
+          <span class="stat-level">Lv. {{ avatarData.attributes.strength.level }}</span>
+        </div>
+        <div class="progress-bar">
+          <div 
+            class="progress-fill strength-fill" 
+            [style.width.%]="strengthProgress()">
+          </div>
+        </div>
+        <div class="stat-xp">
+          {{ avatarData.attributes.strength.currentXp }} / {{ avatarData.attributes.strength.requiredXp }} XP
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-item stamina">
+      <div class="stat-icon">❤️</div>
+      <div class="stat-info">
+        <div class="stat-header">
+          <span class="stat-name">Stamina</span>
+          <span class="stat-level">Lv. {{ avatarData.attributes.stamina.level }}</span>
+        </div>
+        <div class="progress-bar">
+          <div 
+            class="progress-fill stamina-fill" 
+            [style.width.%]="staminaProgress()">
+          </div>
+        </div>
+        <div class="stat-xp">
+          {{ avatarData.attributes.stamina.currentXp }} / {{ avatarData.attributes.stamina.requiredXp }} XP
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-item agility">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-info">
+        <div class="stat-header">
+          <span class="stat-name">Agility</span>
+          <span class="stat-level">Lv. {{ avatarData.attributes.agility.level }}</span>
+        </div>
+        <div class="progress-bar">
+          <div 
+            class="progress-fill agility-fill" 
+            [style.width.%]="agilityProgress()">
+          </div>
+        </div>
+        <div class="stat-xp">
+          {{ avatarData.attributes.agility.currentXp }} / {{ avatarData.attributes.agility.requiredXp }} XP
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="avatar-info">
+    <div class="info-item">
+      <span class="info-label">Total XP:</span>
+      <span class="info-value">{{ avatarData.totalXp }}</span>
+    </div>
+    <div class="info-item">
+      <span class="info-label">Member since:</span>
+      <span class="info-value">{{ avatarData.createdAt | date:'mediumDate' }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="no-avatar" *ngIf="!avatar()">
+  <p>No avatar created yet. Start your fitness journey!</p>
+</div>

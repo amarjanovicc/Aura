@@ -1,0 +1,96 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h1>⚡ AURA - Fitness RPG</h1>
+    <p class="tagline">Transform your workouts into legendary achievements</p>
+  </header>
+
+  <!-- Avatar Creation Modal -->
+  <div class="modal" *ngIf="showAvatarCreation()">
+    <div class="modal-content">
+      <h2>Create Your Avatar</h2>
+      <p>Begin your fitness journey by creating your digital hero!</p>
+      <input 
+        type="text" 
+        [(ngModel)]="newAvatarName"
+        placeholder="Enter avatar name"
+        class="avatar-name-input"
+        (keyup.enter)="createAvatar()">
+      <button (click)="createAvatar()" class="btn btn-primary">
+        Start Journey
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div class="dashboard-content" *ngIf="avatar()">
+    <div class="main-column">
+      <!-- Avatar Display -->
+      <app-avatar-display></app-avatar-display>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats">
+        <div class="stat-card">
+          <div class="stat-icon">🏋️</div>
+          <div class="stat-info">
+            <div class="stat-value">{{ getTotalWorkouts() }}</div>
+            <div class="stat-label">Total Workouts</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <div class="stat-value">{{ getTotalXpFromWorkouts() }}</div>
+            <div class="stat-label">Total XP Earned</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📈</div>
+          <div class="stat-info">
+            <div class="stat-value">{{ avatar()!.level }}</div>
+            <div class="stat-label">Overall Level</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-column">
+      <!-- Workout Tracker -->
+      <app-workout-tracker></app-workout-tracker>
+
+      <!-- Recent Workouts -->
+      <div class="recent-workouts" *ngIf="workoutHistory().length > 0">
+        <h3>Recent Workouts</h3>
+        <div class="workout-list">
+          <div *ngFor="let workout of workoutHistory().slice(0, 5)" class="workout-item">
+            <div class="workout-header-item">
+              <span class="workout-name">{{ workout.name }}</span>
+              <span class="workout-date">{{ workout.completedAt | date:'short' }}</span>
+            </div>
+            <div class="workout-stats">
+              <span class="stat-badge">{{ workout.exercises.length }} exercises</span>
+              <span class="stat-badge xp">+{{ workout.xpGained }} XP</span>
+            </div>
+            <div class="attribute-gains">
+              <span class="gain strength" *ngIf="workout.attributesGained.strength > 0">
+                💪 +{{ workout.attributesGained.strength }}
+              </span>
+              <span class="gain stamina" *ngIf="workout.attributesGained.stamina > 0">
+                ❤️ +{{ workout.attributesGained.stamina }}
+              </span>
+              <span class="gain agility" *ngIf="workout.attributesGained.agility > 0">
+                ⚡ +{{ workout.attributesGained.agility }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reset Button -->
+      <div class="danger-zone">
+        <button (click)="resetProgress()" class="btn btn-danger btn-small">
+          Reset All Progress
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
