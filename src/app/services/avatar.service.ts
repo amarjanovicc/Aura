@@ -93,7 +93,7 @@ export class AvatarService {
   }
 
   private generateId(): string {
-    return `avatar_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    return `avatar_${Date.now()}_${Math.random().toString(36).substring(2, 11)}`;
   }
 
   resetAvatar(): void {
